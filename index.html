@@ -683,6 +683,14 @@
       align-items: stretch;
     }
 
+    .split-fork-svg { display: none; }
+    .single-stack-svg { display: block; }
+
+    @media (min-width: 781px) {
+      .lightbox-body.mm-zoom-body .split-fork-svg { display: block; }
+      .lightbox-body.mm-zoom-body .single-stack-svg { display: none; }
+    }
+
     .btree-group {
       border: 1.5px solid #cbd5e1;
       border-radius: 12px;
@@ -1285,6 +1293,17 @@
       .part-tab { padding: 4px 9px; font-size: 11.5px; }
       .statement-card { padding: 12px 13px; }
       .subpart-card.focused { padding: 13px; }
+
+      .lightbox { padding: 8px; }
+      .lightbox-inner { max-height: 94vh; border-radius: 14px; }
+      .lightbox-head { padding: 9px 11px; flex-direction: column; align-items: stretch; gap: 7px; font-size: 12.5px; }
+      .lightbox-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .lightbox-actions { width: 100%; flex-wrap: wrap; gap: 6px; }
+      .lightbox-actions .btn { padding: 5px 9px; font-size: 11px; border-radius: 8px; }
+      #lb-close { margin-left: auto; }
+      .lightbox-body { padding: 10px; }
+      .lightbox-body.mm-zoom-body { padding: 10px 10px 16px; }
+      .lightbox-body.mm-zoom-body .mm-card { padding: 10px; }
     }
 
     /* Focus-first subpart switcher */
@@ -1686,6 +1705,18 @@
       font-weight: 800;
     }
 
+    .lightbox-title {
+      min-width: 0;
+      line-height: 1.35;
+    }
+
+    .lightbox-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
     .lightbox-body {
       padding: 16px;
       overflow: auto;
@@ -1836,8 +1867,8 @@
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Phóng to hình vẽ">
     <div class="lightbox-inner">
       <div class="lightbox-head">
-        <span id="lb-title">Hình vẽ chi tiết</span>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <span id="lb-title" class="lightbox-title">Hình vẽ chi tiết</span>
+        <div class="lightbox-actions">
           <button type="button" id="lb-toggle-pruned" class="btn" style="display:none;">Chỉ xem cách làm được</button>
           <button type="button" id="lb-flip-all" class="btn" style="display:none;">Lật tất cả</button>
           <button type="button" id="lb-close" class="btn btn-dark">Đóng (Esc)</button>
@@ -4012,14 +4043,22 @@
         var topConn;
         var bottomConn;
         if (isSplit) {
-          topConn = '<svg class="btree-svg-conn" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">' +
+          topConn = '<svg class="btree-svg-conn split-fork-svg" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">' +
             '<path d="M250 32 L250 18 M750 32 L750 18 M250 18 L750 18 M500 18 L500 4" fill="none" stroke="#be123c" stroke-width="2.4" vector-effect="non-scaling-stroke"/>' +
             '<polygon points="494,9 506,9 500,1" fill="#be123c"/>' +
+          '</svg>' +
+          '<svg class="btree-svg-conn single-stack-svg" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true">' +
+            '<path d="M500 28 L500 6" fill="none" stroke="#be123c" stroke-width="2.4" vector-effect="non-scaling-stroke"/>' +
+            '<polygon points="494,10 506,10 500,2" fill="#be123c"/>' +
           '</svg>';
-          bottomConn = '<svg class="btree-svg-conn" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">' +
+          bottomConn = '<svg class="btree-svg-conn split-fork-svg" viewBox="0 0 1000 32" preserveAspectRatio="none" aria-hidden="true">' +
             '<path d="M500 32 L500 18 M250 18 L750 18 M250 18 L250 4 M750 18 L750 4" fill="none" stroke="#059669" stroke-width="2.4" vector-effect="non-scaling-stroke"/>' +
             '<polygon points="244,9 256,9 250,1" fill="#059669"/>' +
             '<polygon points="744,9 756,9 750,1" fill="#059669"/>' +
+          '</svg>' +
+          '<svg class="btree-svg-conn single-stack-svg" viewBox="0 0 1000 28" preserveAspectRatio="none" aria-hidden="true">' +
+            '<path d="M500 28 L500 6" fill="none" stroke="#059669" stroke-width="2.4" vector-effect="non-scaling-stroke"/>' +
+            '<polygon points="494,10 506,10 500,2" fill="#059669"/>' +
           '</svg>';
         } else {
           var topNodes = (groups[0].levels && groups[0].levels[0] && groups[0].levels[0].nodes) || [];
@@ -4752,6 +4791,10 @@
           renderVisualPanel(getProblem());
           renderMobileControls(getProblem());
           closeMobileSheet();
+          var vp = document.querySelector('.visual-panel');
+          if (vp && typeof vp.scrollIntoView === 'function') {
+            vp.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
           return;
         }
         if (ev.target.closest('#sheet-toggle-all-parts')) {
