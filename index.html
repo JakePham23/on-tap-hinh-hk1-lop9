@@ -1950,11 +1950,27 @@
           '<line data-aux="d" x1="' + A[0] + '" y1="' + A[1] + '" x2="' + F[0] + '" y2="' + F[1] + '" stroke="#1e3a8a" stroke-width="1.8" />' +
           '<line data-aux="d" x1="' + O[0] + '" y1="' + O[1] + '" x2="' + F[0] + '" y2="' + F[1] + '" stroke="#15803d" stroke-width="2" />' +
           '<line data-aux="d" x1="' + F[0] + '" y1="' + F[1] + '" x2="' + C[0] + '" y2="' + C[1] + '" stroke="#be123c" stroke-width="2.6" />' +
-          // Right-angle markers
-          '<rect x="' + H[0] + '" y="' + (H[1] - 11) + '" width="11" height="11" fill="none" stroke="#1e3a8a" stroke-width="1.3" />' +
-          // Angle 30 deg at M (ý e)
-          '<path data-aux="e" d="M ' + (M[0] - 42) + ' ' + M[1] + ' A 42 42 0 0 1 ' + (M[0] - 36.4) + ' ' + (M[1] - 21) + '" fill="none" stroke="#b45309" stroke-width="1.7" />' +
-          '<text data-aux="e" x="' + (M[0] - 66) + '" y="' + (M[1] - 10) + '" fill="#b45309" font-size="11.5" font-weight="800">30°</text>' +
+          // Right-angle, equal-segment, parallel & angle markings
+          rightAngle(A, O, M, 9.5, '#334155') +
+          rightAngle(B, O, M, 9.5, '#334155') +
+          rightAngle(H, A, M, 9.5, '#1e3a8a') +
+          tickMark(M, A, 2, '#334155', null, 0.55) +
+          tickMark(M, B, 2, '#334155', null, 0.55) +
+          tickMark(O, B, 1, '#0f766e', null, 0.52) +
+          tickMark(O, C, 1, '#0f766e', null, 0.52) +
+          segLabel(O, A, 'R', '#1e3a8a', -11, null, 0.30) +
+          tickMark(H, A, 1, '#1e3a8a', 'a', 0.48) +
+          tickMark(H, B, 1, '#1e3a8a', 'a', 0.48) +
+          parallelMark(C, A, 2, '#0f766e', 'a', 0.48) +
+          parallelMark(O, H, 2, '#0f766e', 'a', 0.48) +
+          tickMark(O, I, 'o', '#be123c', 'b', 0.52) +
+          tickMark(I, M, 'o', '#be123c', 'b', 0.52) +
+          rightAngle(D, B, C, 8.5, '#475569', 'c') +
+          rightAngle(E, O, M, 8.5, '#15803d', 'd') +
+          rightAngle(C, O, F, 9.5, '#be123c', 'd') +
+          angleArc(M, A, O, 34, 1, '#b45309', '30°', 'e', 16) +
+          angleArc(M, O, B, 34, 1, '#b45309', '', 'e') +
+          angleArc(O, A, B, 19, 2, '#1e3a8a', '120°', 'e', 20) +
           // Points
           dot(O[0], O[1], '#1e3a8a', 'O', -13, 16) +
           dot(M[0], M[1], '#1e3a8a', 'M', 9, 5) +
@@ -1991,9 +2007,29 @@
           '<line data-aux="c" x1="' + B[0] + '" y1="' + B[1] + '" x2="' + C[0] + '" y2="' + C[1] + '" stroke="#475569" stroke-width="1.5" />' +
           '<line data-aux="c" x1="' + M[0] + '" y1="' + M[1] + '" x2="' + K[0] + '" y2="' + K[1] + '" stroke="#15803d" stroke-width="2.2" />' +
           '<line data-aux="d" x1="' + O[0] + '" y1="' + O[1] + '" x2="' + I[0] + '" y2="' + I[1] + '" stroke="#be123c" stroke-width="1.6" stroke-dasharray="5,4" />' +
-          '<rect x="' + A[0] + '" y="' + (A[1] - 11) + '" width="11" height="11" fill="none" stroke="#0f766e" stroke-width="1.3" />' +
-          '<rect x="' + (B[0] - 11) + '" y="' + (B[1] - 11) + '" width="11" height="11" fill="none" stroke="#0f766e" stroke-width="1.3" />' +
-          '<rect data-aux="c" x="' + K[0] + '" y="' + (K[1] - 10) + '" width="10" height="10" fill="none" stroke="#15803d" stroke-width="1.3" />' +
+          rightAngle(A, C, B, 9.5, '#0f766e') +
+          rightAngle(B, D, A, 9.5, '#0f766e') +
+          parallelMark(A, C, 1, '#0f766e', null, 0.24) +
+          parallelMark(B, D, 1, '#0f766e', null, 0.16) +
+          tickMark(O, A, 1, '#1e3a8a', null, 0.68) +
+          tickMark(O, B, 1, '#1e3a8a', null, 0.52) +
+          segLabel(O, B, 'R', '#1e3a8a', 13, null, 0.52) +
+          tickMark(C, A, 2, '#0f766e', null, 0.52) +
+          tickMark(C, M, 2, '#0f766e', null, 0.52) +
+          tickMark(D, B, 3, '#b45309', null, 0.58) +
+          tickMark(D, M, 3, '#b45309', null, 0.36) +
+          rightAngle(O, C, D, 9.5, '#b45309', 'a') +
+          angleArc(O, A, C, 23, 1, '#0f766e', '', 'a') +
+          angleArc(O, C, M, 23, 1, '#0f766e', '', 'a') +
+          angleArc(O, M, D, 29, 2, '#b45309', '', 'a') +
+          angleArc(O, D, B, 29, 2, '#b45309', '', 'a') +
+          rightAngle(M, O, D, 9, '#1e3a8a', 'b') +
+          rightAngle(K, M, B, 9, '#15803d', 'c') +
+          tickMark(M, N, 'o', '#15803d', 'c', 0.5) +
+          tickMark(N, K, 'o', '#15803d', 'c', 0.5) +
+          rightAngle(O, I, B, 9.5, '#be123c', 'd') +
+          tickMark(C, I, 'o', '#be123c', 'd', 0.78) +
+          tickMark(I, D, 'o', '#be123c', 'd', 0.22) +
           dot(O[0], O[1], '#1e3a8a', 'O', -4, 18) +
           dot(A[0], A[1], '#1e3a8a', 'A', -15, 16) +
           dot(B[0], B[1], '#1e3a8a', 'B', 8, 16) +
@@ -2012,7 +2048,8 @@
         var s = 56, cx = 200, cy = 228;
         function pt(x, y) { return [+(cx + x * s).toFixed(1), +(cy - y * s).toFixed(1)]; }
         var D = pt(0,0), A = pt(0,3.8), B = pt(-2.1939,0), C = pt(3.8,0), H = pt(0,2.1939),
-            I = pt(0.8030,0), K = pt(0,2.9970), E = pt(0.8030,2.9970), F = pt(-0.6954,2.5954);
+            I = pt(0.8030,0), K = pt(0,2.9970), E = pt(0.8030,2.9970), F = pt(-0.6954,2.5954),
+            Mef = pt(0.0538,2.7962);
         var RI = 2.9970 * s, RK = 0.8030 * s;
         return '<svg viewBox="0 0 490 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hình vẽ Bài 3">' +
           // Sector EIF (30 deg) ý e
@@ -2033,10 +2070,22 @@
           // KI perpendicular bisector & EF ý d
           '<line data-aux="d" x1="' + K[0] + '" y1="' + K[1] + '" x2="' + I[0] + '" y2="' + I[1] + '" stroke="#15803d" stroke-width="2.1" />' +
           '<line data-aux="d" x1="' + E[0] + '" y1="' + E[1] + '" x2="' + F[0] + '" y2="' + F[1] + '" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3" />' +
-          // Right angle at D
-          '<rect x="' + D[0] + '" y="' + (D[1] - 11) + '" width="11" height="11" fill="none" stroke="#334155" stroke-width="1.3" />' +
-          '<text x="' + (B[0] + 24) + '" y="' + (B[1] - 8) + '" fill="#334155" font-size="11.5" font-weight="700">60°</text>' +
-          '<text x="' + (C[0] - 40) + '" y="' + (C[1] - 8) + '" fill="#334155" font-size="11.5" font-weight="700">45°</text>' +
+          // Right-angle, equal-segment & angle markings
+          rightAngle(D, A, C, 9, '#334155') +
+          rightAngle(E, B, A, 8.5, '#334155') +
+          rightAngle(F, C, A, 8.5, '#334155') +
+          tickMark(I, B, 1, '#1e3a8a', null, 0.62) +
+          tickMark(I, C, 1, '#1e3a8a', null, 0.5) +
+          tickMark(K, A, 2, '#be123c', null, 0.5) +
+          tickMark(K, H, 2, '#be123c', null, 0.5) +
+          angleArc(B, A, C, 23, 1, '#334155', '60°', null, 15) +
+          angleArc(C, A, B, 26, 2, '#334155', '45°', null, 16) +
+          rightAngle(E, K, I, 8.5, '#be123c', 'c') +
+          rightAngle(F, K, I, 8.5, '#be123c', 'c') +
+          rightAngle(Mef, E, I, 7.5, '#15803d', 'd') +
+          tickMark(Mef, E, 'o', '#b45309', 'd', 0.52) +
+          tickMark(Mef, F, 'o', '#b45309', 'd', 0.52) +
+          angleArc(I, E, F, 38, 1, '#b45309', '30°', 'e', 15) +
           dot(A[0], A[1], '#1e3a8a', 'A', -4, -10) +
           dot(B[0], B[1], '#1e3a8a', 'B', -16, 15) +
           dot(C[0], C[1], '#1e3a8a', 'C', 8, 15) +
@@ -2074,6 +2123,32 @@
           '<line data-aux="c" x1="' + A[0] + '" y1="' + A[1] + '" x2="' + B[0] + '" y2="' + B[1] + '" stroke="#1e3a8a" stroke-width="1.5" stroke-dasharray="4,4" />' +
           '<line data-aux="c" x1="' + B[0] + '" y1="' + B[1] + '" x2="' + C[0] + '" y2="' + C[1] + '" stroke="#0f766e" stroke-width="1.6" />' +
           '<line data-aux="c" x1="' + A[0] + '" y1="' + A[1] + '" x2="' + C[0] + '" y2="' + C[1] + '" stroke="#15803d" stroke-width="2.2" />' +
+          rightAngle(A, O, S, 9.5, '#0f766e') +
+          rightAngle(B, O, S, 9.5, '#0f766e') +
+          tickMark(S, A, 2, '#334155', null, 0.25) +
+          tickMark(S, B, 2, '#334155', null, 0.25) +
+          tickMark(O, A, 1, '#0f766e', null, 0.48) +
+          tickMark(O, B, 1, '#0f766e', null, 0.48) +
+          segLabel(O, A, 'R', '#0f766e', -11, null, 0.48) +
+          angleArc(S, A, O, 34, 1, '#b45309', '30°', null, 16) +
+          angleArc(S, O, B, 34, 1, '#b45309', '', null) +
+          rightAngle(E, O, P, 8.5, '#be123c', 'a') +
+          angleArc(O, A, P, 21, 1, '#0f766e', '', 'a') +
+          angleArc(O, P, E, 21, 1, '#0f766e', '', 'a') +
+          angleArc(O, E, Q, 28, 2, '#b45309', '', 'a') +
+          angleArc(O, Q, B, 28, 2, '#b45309', '', 'a') +
+          tickMark(P, A, 'o', '#be123c', 'a', 0.5) +
+          tickMark(P, E, 'o', '#be123c', 'a', 0.5) +
+          tickMark(O, U, 1, '#6d28d9', 'b', 0.55) +
+          tickMark(U, P, 1, '#6d28d9', 'b', 0.5) +
+          tickMark(O, V, 2, '#6d28d9', 'b', 0.55) +
+          tickMark(V, Q, 2, '#6d28d9', 'b', 0.5) +
+          rightAngle(H, A, S, 8.5, '#1e3a8a', 'c') +
+          tickMark(H, A, 1, '#1e3a8a', 'c', 0.5) +
+          tickMark(H, B, 1, '#1e3a8a', 'c', 0.5) +
+          tickMark(O, C, 1, '#0f766e', 'c', 0.5) +
+          parallelMark(C, A, 2, '#15803d', 'c', 0.5) +
+          parallelMark(O, H, 2, '#15803d', 'c', 0.55) +
           dot(O[0], O[1], '#1e3a8a', 'O', -13, 17) +
           dot(S[0], S[1], '#1e3a8a', 'S', 9, 5) +
           dot(A[0], A[1], '#1e3a8a', 'A', -3, -10) +
@@ -2088,6 +2163,105 @@
           dot(U[0], U[1], '#6d28d9', 'U', -13, -7, 'b') +
           dot(V[0], V[1], '#6d28d9', 'V', -4, 15, 'b') +
           '</svg>';
+      }
+
+      function rightAngle(V, P1, P2, size, color, aux) {
+        var d1x = P1[0] - V[0], d1y = P1[1] - V[1];
+        var d2x = P2[0] - V[0], d2y = P2[1] - V[1];
+        var l1 = Math.hypot(d1x, d1y) || 1, l2 = Math.hypot(d2x, d2y) || 1;
+        var u1x = d1x / l1, u1y = d1y / l1;
+        var u2x = d2x / l2, u2y = d2y / l2;
+        var ax = +(V[0] + size * u1x).toFixed(1), ay = +(V[1] + size * u1y).toFixed(1);
+        var bx = +(ax + size * u2x).toFixed(1), by = +(ay + size * u2y).toFixed(1);
+        var cx = +(V[0] + size * u2x).toFixed(1), cy = +(V[1] + size * u2y).toFixed(1);
+        var aAttr = aux ? ' data-aux="' + aux + '"' : '';
+        return '<g' + aAttr + '>' +
+          '<polygon points="' + V[0] + ',' + V[1] + ' ' + ax + ',' + ay + ' ' + bx + ',' + by + ' ' + cx + ',' + cy + '" fill="' + color + '" fill-opacity="0.11" />' +
+          '<polyline points="' + ax + ',' + ay + ' ' + bx + ',' + by + ' ' + cx + ',' + cy + '" fill="none" stroke="' + color + '" stroke-width="1.35" stroke-linejoin="round" />' +
+        '</g>';
+      }
+
+      function tickMark(P1, P2, count, color, aux, pos) {
+        var t = (typeof pos === 'number') ? pos : 0.5;
+        var dx = P2[0] - P1[0], dy = P2[1] - P1[1];
+        var len = Math.hypot(dx, dy) || 1;
+        var ux = dx / len, uy = dy / len;
+        var nx = -uy, ny = ux;
+        var mx = P1[0] + t * dx, my = P1[1] + t * dy;
+        var aAttr = aux ? ' data-aux="' + aux + '"' : '';
+        if (count === 'o') {
+          return '<g' + aAttr + '><circle cx="' + (+mx.toFixed(1)) + '" cy="' + (+my.toFixed(1)) + '" r="2.6" fill="#fff" stroke="' + color + '" stroke-width="1.45" /></g>';
+        }
+        var n = count || 1, hl = 4.2, sp = 3.2, out = '';
+        for (var i = 0; i < n; i++) {
+          var off = (i - (n - 1) / 2) * sp;
+          var cx = mx + off * ux, cy = my + off * uy;
+          out += '<line x1="' + (+(cx - hl * nx).toFixed(1)) + '" y1="' + (+(cy - hl * ny).toFixed(1)) +
+            '" x2="' + (+(cx + hl * nx).toFixed(1)) + '" y2="' + (+(cy + hl * ny).toFixed(1)) +
+            '" stroke="' + color + '" stroke-width="1.45" stroke-linecap="round" />';
+        }
+        return '<g' + aAttr + '>' + out + '</g>';
+      }
+
+      function parallelMark(P1, P2, count, color, aux, pos) {
+        var t = (typeof pos === 'number') ? pos : 0.5;
+        var dx = P2[0] - P1[0], dy = P2[1] - P1[1];
+        var len = Math.hypot(dx, dy) || 1;
+        var ux = dx / len, uy = dy / len;
+        var nx = -uy, ny = ux;
+        var mx = P1[0] + t * dx, my = P1[1] + t * dy;
+        var n = count || 1, sp = 4.8, out = '';
+        for (var i = 0; i < n; i++) {
+          var off = (i - (n - 1) / 2) * sp;
+          var cx = mx + off * ux, cy = my + off * uy;
+          var tx = +(cx + 2.6 * ux).toFixed(1), ty = +(cy + 2.6 * uy).toFixed(1);
+          var w1x = +(cx - 3.2 * ux + 3.8 * nx).toFixed(1), w1y = +(cy - 3.2 * uy + 3.8 * ny).toFixed(1);
+          var w2x = +(cx - 3.2 * ux - 3.8 * nx).toFixed(1), w2y = +(cy - 3.2 * uy - 3.8 * ny).toFixed(1);
+          out += '<polyline points="' + w1x + ',' + w1y + ' ' + tx + ',' + ty + ' ' + w2x + ',' + w2y + '" fill="none" stroke="' + color + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />';
+        }
+        var aAttr = aux ? ' data-aux="' + aux + '"' : '';
+        return '<g' + aAttr + '>' + out + '</g>';
+      }
+
+      function angleArc(V, P1, P2, radius, count, color, label, aux, labelOffset) {
+        var a1 = Math.atan2(P1[1] - V[1], P1[0] - V[0]);
+        var a2 = Math.atan2(P2[1] - V[1], P2[0] - V[0]);
+        var diff = a2 - a1;
+        while (diff <= -Math.PI) diff += 2 * Math.PI;
+        while (diff > Math.PI) diff -= 2 * Math.PI;
+        if (diff < 0) {
+          a1 = a2;
+          diff = -diff;
+        }
+        var n = count || 1, out = '';
+        for (var k = 0; k < n; k++) {
+          var r = radius + k * 3.4;
+          var sx = +(V[0] + r * Math.cos(a1)).toFixed(1);
+          var sy = +(V[1] + r * Math.sin(a1)).toFixed(1);
+          var ex = +(V[0] + r * Math.cos(a1 + diff)).toFixed(1);
+          var ey = +(V[1] + r * Math.sin(a1 + diff)).toFixed(1);
+          out += '<path d="M ' + sx + ' ' + sy + ' A ' + r + ' ' + r + ' 0 0 1 ' + ex + ' ' + ey + '" fill="none" stroke="' + color + '" stroke-width="1.45" />';
+        }
+        if (label) {
+          var mid = a1 + diff / 2;
+          var lr = radius + (n - 1) * 3.4 + (labelOffset || 13);
+          var lx = +(V[0] + lr * Math.cos(mid)).toFixed(1);
+          var ly = +(V[1] + lr * Math.sin(mid)).toFixed(1);
+          out += '<text x="' + lx + '" y="' + ly + '" text-anchor="middle" dominant-baseline="central" fill="' + color + '" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" paint-order="stroke" font-size="11" font-weight="800">' + label + '</text>';
+        }
+        var aAttr = aux ? ' data-aux="' + aux + '"' : '';
+        return '<g' + aAttr + '>' + out + '</g>';
+      }
+
+      function segLabel(P1, P2, text, color, offsetN, aux, pos) {
+        var t = (typeof pos === 'number') ? pos : 0.5;
+        var dx = P2[0] - P1[0], dy = P2[1] - P1[1];
+        var len = Math.hypot(dx, dy) || 1;
+        var nx = -dy / len, ny = dx / len;
+        var lx = +(P1[0] + t * dx + (offsetN || 0) * nx).toFixed(1);
+        var ly = +(P1[1] + t * dy + (offsetN || 0) * ny).toFixed(1);
+        var aAttr = aux ? ' data-aux="' + aux + '"' : '';
+        return '<text' + aAttr + ' x="' + lx + '" y="' + ly + '" text-anchor="middle" dominant-baseline="central" fill="' + color + '" font-size="11.5" font-weight="800" font-style="italic">' + text + '</text>';
       }
 
       function dot(x, y, color, label, dx, dy, aux) {
@@ -3724,8 +3898,8 @@
         if (!container) return;
         var nodes = container.querySelectorAll('svg [data-aux]');
         nodes.forEach(function (el) {
-          var tag = el.getAttribute('data-aux');
-          if (state.auxFilter === 'ALL' || tag === state.auxFilter) {
+          var tokens = (el.getAttribute('data-aux') || '').split(/\s+/);
+          if (state.auxFilter === 'ALL' || tokens.indexOf(state.auxFilter) !== -1) {
             el.classList.remove('aux-hidden');
           } else {
             el.classList.add('aux-hidden');
@@ -4102,11 +4276,12 @@
             var lbl = k === 'ALL' ? 'Đủ nét phụ' : ('Nét phụ ý ' + k);
             return '<button type="button" class="aux-btn ' + (state.auxFilter === k ? 'active' : '') + '" data-aux-btn="' + k + '">' + lbl + '</button>';
           }).join('');
-          var legendHtml = prob.legend.map(function (l) { return '<div>' + l + '</div>'; }).join('');
+          var legendHtml = prob.legend.map(function (l) { return '<div>' + l + '</div>'; }).join('') +
+            '<div><strong>Kí hiệu hình học:</strong> ô vuông = góc $90^\\circ$; vạch cắt / chấm tròn = đoạn bằng nhau; mũi tên (› / ») = song song; cung tròn giống nhau = góc bằng nhau.</div>';
           body.innerHTML = '<div class="svg-stage">' +
             '<div class="aux-controls no-print">' + auxBtns + '</div>' +
             '<div id="svg-main-frame" class="svg-frame" title="Bấm để phóng to hình vẽ">' + prob.svgBuilder() + '</div>' +
-            '<details class="soft-details"><summary>Chú thích màu nét vẽ</summary><div class="soft-body">' + legendHtml + '</div></details>' +
+            '<details class="soft-details"><summary>Chú thích màu nét vẽ &amp; kí hiệu hình học</summary><div class="soft-body">' + legendHtml + '</div></details>' +
           '</div>';
           applyAuxFilterToSvg(body);
           renderMath(body);
